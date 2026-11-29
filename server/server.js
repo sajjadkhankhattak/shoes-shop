@@ -28,9 +28,17 @@ const app = express();
 // ─── Middleware ───────────────────────────────────────────────────────────────
 
 // CORS — allow requests from Vite dev server and production client
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(',').map((url) => url.trim().replace(/\/$/, ''))
+    : []),
+  'http://localhost:5173',
+  'http://localhost:3000',
+];
+
 app.use(
   cors({
-    origin: [process.env.CLIENT_URL || 'http://localhost:5173', 'http://localhost:3000'],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
@@ -47,9 +55,39 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
+// Ensure MongoDB connection on serverless environments (e.g. Vercel)
+let demoUsersEnsured = false;
+const ensureDBConnection = async () => {
+  if (!process.env.MONGO_URI) return;
+  const connectDB = require('./config/db');
+  const conn = await connectDB();
+  if (conn && !demoUsersEnsured) {
+    demoUsersEnsured = true;
+    const ensureDemoUsers = require('./config/ensureUsers');
+    await ensureDemoUsers();
+  }
+};
+
+app.use(async (req, res, next) => {
+  try {
+    await ensureDBConnection();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // ─── Routes ──────────────────────────────────────────────────────────────────
 
-// Health check
+// Root & Health check
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'SoleMate API is live 🥿',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
@@ -69,17 +107,13 @@ app.use('/api/admin', adminRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-// ─── Start Server ─────────────────────────────────────────────────────────────
+// ─── Start Server (Local / Traditional Hosting) ───────────────────────────────
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
-    // Connect to MongoDB (only if MONGO_URI is set)
     if (process.env.MONGO_URI) {
-      const connectDB = require('./config/db');
-      await connectDB();
-      const ensureDemoUsers = require('./config/ensureUsers');
-      await ensureDemoUsers();
+      await ensureDBConnection();
     } else {
       console.warn('⚠️  MONGO_URI not set — running without database connection.');
     }
@@ -98,4 +132,8 @@ const startServer = async () => {
   }
 };
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+module.exports = app;
