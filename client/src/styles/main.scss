@@ -1,0 +1,518 @@
+// ─── SoleMate Custom Bootstrap Theme ─────────────────────────────────────────
+// Override Bootstrap variables BEFORE importing Bootstrap
+
+// Colors
+$primary:        #111111;        // Near-black (Nike-inspired)
+$secondary:      #E63946;        // Accent red
+$success:        #2DC653;
+$info:           #3A86FF;
+$warning:        #FFBE0B;
+$danger:         #E63946;
+$light:          #F8F9FA;
+$dark:           #111111;
+
+// Typography
+$font-family-base:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-size-base:      1rem;
+$font-weight-normal:  400;
+$headings-font-weight: 700;
+$line-height-base:    1.6;
+
+// Spacing & Shape
+$border-radius:         0.5rem;
+$border-radius-lg:      0.75rem;
+$border-radius-pill:    50rem;
+
+// Navbar
+$navbar-dark-color:           rgba(255, 255, 255, 0.85);
+$navbar-dark-hover-color:     #fff;
+$navbar-dark-active-color:    #fff;
+
+// Cards
+$card-border-radius:    $border-radius-lg;
+$card-border-color:     rgba(0, 0, 0, 0.08);
+$card-box-shadow:       0 2px 16px rgba(0, 0, 0, 0.07);
+
+// Buttons
+$btn-padding-y:         0.65rem;
+$btn-padding-x:         1.5rem;
+$btn-font-weight:       600;
+$btn-border-radius:     $border-radius;
+
+// Transitions
+$transition-base:       all 0.2s ease-in-out;
+
+// ─── Import Bootstrap ─────────────────────────────────────────────────────────
+@import 'bootstrap/scss/bootstrap';
+
+// ─── Custom Global Styles ─────────────────────────────────────────────────────
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fff;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Smooth scroll
+html {
+  scroll-behavior: smooth;
+}
+
+// ─── Navbar ──────────────────────────────────────────────────────────────────
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff !important;
+
+  span {
+    color: $secondary;
+  }
+}
+
+.navbar-dark .nav-link {
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+// ─── Hero Section ─────────────────────────────────────────────────────────────
+
+.hero-section {
+  min-height: 90vh;
+  background: linear-gradient(135deg, #111 0%, #333 50%, #111 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: #fff;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+}
+
+// ─── Product Cards ────────────────────────────────────────────────────────────
+
+.product-card {
+  border: none;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
+
+    .product-card-img {
+      transform: scale(1.05);
+    }
+  }
+
+  .product-card-img-wrapper {
+    overflow: hidden;
+    background: #f5f5f5;
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .sale-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: $secondary;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// ─── Category Cards ───────────────────────────────────────────────────────────
+
+.category-card {
+  position: relative;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
+    transition: opacity 0.3s;
+  }
+
+  &:hover::after {
+    opacity: 0.9;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .category-label {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 1.5rem;
+  }
+}
+
+// ─── Buttons ──────────────────────────────────────────────────────────────────
+
+.btn-dark {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+  font-weight: 600;
+
+  &:hover {
+    background: #333;
+    border-color: #333;
+  }
+}
+
+.btn-outline-dark {
+  &:hover {
+    background: #111;
+    color: #fff;
+  }
+}
+
+// ─── Size Selector ────────────────────────────────────────────────────────────
+
+.size-btn {
+  min-width: 48px;
+  height: 48px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  transition: all 0.15s;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: #111;
+  }
+
+  &.active {
+    background: #111;
+    border-color: #111;
+    color: white;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+}
+
+// ─── Color Selector ───────────────────────────────────────────────────────────
+
+.color-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+  position: relative;
+
+  &:hover {
+    transform: scale(1.15);
+  }
+
+  &.active {
+    border-color: #111;
+    outline: 2px solid #111;
+    outline-offset: 2px;
+    transform: scale(1.1);
+
+    &::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: white;
+      text-shadow: 0 0 3px rgba(0,0,0,0.5);
+    }
+  }
+}
+
+// ─── Loading Skeleton ─────────────────────────────────────────────────────────
+
+.skeleton-card {
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+
+  .skeleton-img {
+    aspect-ratio: 1 / 1;
+    background: #e9ecef;
+  }
+}
+
+// ─── Cart Drawer (Offcanvas) ──────────────────────────────────────────────────
+
+.cart-item-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f5f5f5;
+}
+
+// ─── Sticky Bottom Nav (Mobile) ───────────────────────────────────────────────
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #eee;
+  z-index: 1030;
+  display: none;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  @media (max-width: 767.98px) {
+    display: flex;
+  }
+
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    color: #666;
+    text-decoration: none;
+    font-size: 0.65rem;
+    font-weight: 500;
+    transition: color 0.15s;
+    gap: 3px;
+
+    &.active, &:hover {
+      color: #111;
+    }
+  }
+}
+
+// Add bottom padding on mobile to avoid content hiding behind bottom nav
+@media (max-width: 767.98px) {
+  body {
+    padding-bottom: 65px;
+  }
+}
+
+// ─── Sticky Add-to-Cart (Mobile PDP) ─────────────────────────────────────────
+
+.sticky-atc {
+  position: fixed;
+  bottom: 65px; // above bottom nav
+  left: 0;
+  right: 0;
+  z-index: 1020;
+  padding: 12px 16px;
+  background: white;
+  border-top: 1px solid #eee;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  display: none;
+
+  @media (max-width: 767.98px) {
+    display: block;
+  }
+}
+
+// ─── Checkout Steps ───────────────────────────────────────────────────────────
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 2rem;
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex: 1;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: #ddd;
+      z-index: 0;
+    }
+
+    &:last-child::before {
+      display: none;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ddd;
+      color: #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s;
+    }
+
+    .step-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #999;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    &.active .step-circle {
+      background: #111;
+      color: white;
+    }
+
+    &.active .step-label {
+      color: #111;
+      font-weight: 600;
+    }
+
+    &.done .step-circle {
+      background: #2DC653;
+      color: white;
+    }
+
+    &.done::before {
+      background: #2DC653;
+    }
+  }
+}
+
+// ─── Star Rating ──────────────────────────────────────────────────────────────
+
+.star-rating {
+  color: #FFBE0B;
+  font-size: 1rem;
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+
+.site-footer {
+  background: #111;
+  color: rgba(255, 255, 255, 0.75);
+
+  h6 {
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+// ─── Responsive Utilities ─────────────────────────────────────────────────────
+
+@media (max-width: 575.98px) {
+  .hero-section {
+    min-height: 70vh;
+  }
+}
+
+// ─── Focus States (Accessibility) ────────────────────────────────────────────
+
+:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
